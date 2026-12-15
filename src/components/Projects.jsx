@@ -141,12 +141,14 @@ export default function Projects() {
                   </div>
 
                   <Link
-                    to="/portfolio"
+                    to={`/portfolio/${project.id}`}
                     className={`inline-flex items-center gap-1.5 text-sm font-semibold transition-all ${
                       isOrange ? 'text-brand-orange' : 'text-brand-blue'
                     }`}
                   >
-                    <span>{t.projects.caseStudy}</span>
+                    <span>
+                      {project.id === 'garage-ms' ? t.projects.caseStudy : t.projects.viewConcept}
+                    </span>
                     <ExternalLink
                       size={14}
                       strokeWidth={2}

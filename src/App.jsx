@@ -10,6 +10,7 @@ import AboutPage from './pages/AboutPage'
 import ServicesPage from './pages/ServicesPage'
 import ProductsPage from './pages/ProductsPage'
 import PortfolioPage from './pages/PortfolioPage'
+import CaseStudyPage from './pages/CaseStudyPage'
 import ProcessPage from './pages/ProcessPage'
 import ContactPage from './pages/ContactPage'
 import GetAQuotePage from './pages/GetAQuotePage'
@@ -38,6 +39,7 @@ export default function App() {
                   <Route path="/services" element={<ServicesPage />} />
                   <Route path="/products" element={<ProductsPage />} />
                   <Route path="/portfolio" element={<PortfolioPage />} />
+                  <Route path="/portfolio/:projectId" element={<CaseStudyPage />} />
                   <Route path="/process" element={<ProcessPage />} />
                   <Route path="/contact" element={<ContactPage />} />
                   <Route path="/get-a-quote" element={<GetAQuotePage />} />

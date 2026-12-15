@@ -31,7 +31,7 @@ export default function PortfolioPage() {
           <div
             className="flex flex-wrap items-center gap-2 mb-10"
             role="tablist"
-            aria-label="Portfolio categories"
+            aria-label={t.portfolioPage.categoriesAria}
           >
             {t.portfolioPage.categories.map((cat) => {
               const isActive = activeCategory === cat.id
@@ -143,10 +143,16 @@ export default function PortfolioPage() {
                       <Button
                         variant="ghost-blue"
                         size="md"
-                        to={`/get-a-quote?service=${encodeURIComponent(project.categoryLabel)}`}
+                        to={`/portfolio/${project.id}`}
                         className="w-full"
                       >
-                        <span>{t.projects.caseStudy}</span>
+                        <span>
+                          {project.id === 'garage-ms'
+                            ? t.projects.caseStudy
+                            : project.id === 'elx-corporate'
+                              ? t.projects.viewProject
+                              : t.projects.viewConcept}
+                        </span>
                         <ExternalLink size={14} strokeWidth={2} />
                       </Button>
                     </div>
