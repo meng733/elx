@@ -17,7 +17,7 @@ export default function ContactPage() {
   const [form, setForm] = useState({
     name: '',
     email: '',
-    subject: initialTopic ? `Inquiry: ${initialTopic}` : '',
+    subject: initialTopic ? `${t.contactPage.topicPrefix}: ${initialTopic}` : '',
     message: '',
   })
   const [errors, setErrors] = useState({})
@@ -60,8 +60,8 @@ export default function ContactPage() {
   }
 
   const mailtoHref = `mailto:${t.contactPage.emailValue}?subject=${encodeURIComponent(
-    form.subject || 'Website Contact Inquiry'
-  )}&body=${encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`)}`
+    form.subject || t.contactPage.mailtoSubject
+  )}&body=${encodeURIComponent(`${t.contactPage.fields.name}: ${form.name}\n${t.contactPage.fields.email}: ${form.email}\n\n${form.message}`)}`
 
   return (
     <>
@@ -249,7 +249,7 @@ export default function ContactPage() {
                   className="p-4 rounded-lg bg-green-500/10 border border-green-500/30 text-sm flex items-center gap-2 text-green-700 dark:text-green-300"
                 >
                   <CheckCircle2 size={16} />
-                  <span>Message submitted successfully.</span>
+                  <span>{t.contactPage.successMessage}</span>
                 </div>
               )}
 

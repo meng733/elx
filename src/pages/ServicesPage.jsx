@@ -54,7 +54,15 @@ export default function ServicesPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div
+              className={`grid gap-6 ${
+                category.services.length === 1
+                  ? 'grid-cols-1 max-w-2xl'
+                  : category.services.length === 2
+                    ? 'grid-cols-1 md:grid-cols-2'
+                    : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
+              }`}
+            >
               {category.services.map((service, sIdx) => {
                 const Icon = iconMap[service.icon] || MonitorCog
                 const isOrange = sIdx % 2 === 1

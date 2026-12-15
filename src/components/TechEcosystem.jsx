@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { Cloud, Code2, PenTool, Smartphone } from 'lucide-react'
+import { useLanguage } from '../context/language'
 
 const C = {
   navy: '#102A43',
@@ -259,6 +260,7 @@ function DashLine({ x1, y1, x2, y2, color }) {
 }
 
 export default function TechEcosystem() {
+  const { t } = useLanguage()
   const W = 600
   const H = 420
   const CX = W / 2
@@ -273,7 +275,7 @@ export default function TechEcosystem() {
       id: 'web',
       x: CX - 234,
       y: CY - 82,
-      label: 'Web Dev',
+      label: t.techEcosystem.cards.web,
       Icon: Code2,
       color: C.blueLight,
       lx: CX - 234 + CW,
@@ -285,7 +287,7 @@ export default function TechEcosystem() {
       id: 'mobile',
       x: CX + 120,
       y: CY - 85,
-      label: 'Mobile App',
+      label: t.techEcosystem.cards.mobile,
       Icon: Smartphone,
       color: C.orange,
       lx: CX + 120,
@@ -297,7 +299,7 @@ export default function TechEcosystem() {
       id: 'uiux',
       x: CX - 236,
       y: CY + 62,
-      label: 'UI/UX Design',
+      label: t.techEcosystem.cards.uiux,
       Icon: PenTool,
       color: C.orange,
       lx: CX - 236 + CW,
@@ -309,7 +311,7 @@ export default function TechEcosystem() {
       id: 'cloud',
       x: CX + 118,
       y: CY + 56,
-      label: 'Cloud',
+      label: t.techEcosystem.cards.cloud,
       Icon: Cloud,
       color: C.blueLight,
       lx: CX + 118,
@@ -323,7 +325,7 @@ export default function TechEcosystem() {
     <div
       className="relative w-full flex items-center justify-center select-none rounded-2xl overflow-hidden shadow-elevated dark:shadow-elevated-dark border border-brand-navy/10 dark:border-white/10"
       style={{ maxWidth: W, margin: '0 auto' }}
-      aria-label="elx technology ecosystem illustration"
+      aria-label={t.techEcosystem.ariaLabel}
     >
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ display: 'block' }} aria-hidden="true">
         <defs>

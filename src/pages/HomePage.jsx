@@ -8,13 +8,12 @@ import ProductsOverview from '../components/ProductsOverview'
 import Projects from '../components/Projects'
 import Process from '../components/Process'
 import CTA from '../components/CTA'
+import { useLanguage } from '../context/language'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 export default function HomePage() {
-  usePageMeta(
-    'Engineering Digital Products That Drive Real Business Growth',
-    'elx is a technology company building innovative digital experiences, custom software solutions, and scalable products that help businesses grow.'
-  )
+  const { t } = useLanguage()
+  usePageMeta(t.homePage.metaTitle, t.homePage.metaDesc)
 
   return (
     <>

@@ -4,36 +4,50 @@ import { AlertCircle, CheckCircle2, Mail } from 'lucide-react'
 import PageHeader from '../components/ui/PageHeader'
 import Button from '../components/ui/Button'
 import { useLanguage } from '../context/language'
+import { translations } from '../i18n/translations'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+function resolveInitialServiceIndex(paramValue) {
+  if (!paramValue) return 0
+  const enIdx = translations.en.quotePage.serviceOptions.indexOf(paramValue)
+  if (enIdx !== -1) return enIdx
+  const amIdx = translations.am.quotePage.serviceOptions.indexOf(paramValue)
+  if (amIdx !== -1) return amIdx
+  return 0
+}
 
 export default function GetAQuotePage() {
   const { t } = useLanguage()
   usePageMeta(t.quotePage.metaTitle, t.quotePage.metaDesc)
   const [searchParams] = useSearchParams()
-  const preselectedService = searchParams.get('service') || t.quotePage.serviceOptions[0]
+  const preselectedIndex = resolveInitialServiceIndex(searchParams.get('service'))
 
   const [form, setForm] = useState({
     fullName: '',
     email: '',
     phone: '',
     company: '',
-    service: t.quotePage.serviceOptions.includes(preselectedService)
-      ? preselectedService
-      : t.quotePage.serviceOptions[0],
-    budget: t.quotePage.budgetOptions[0],
-    timeline: t.quotePage.timelineOptions[0],
+    serviceIndex: preselectedIndex,
+    budgetIndex: 0,
+    timelineIndex: 0,
     description: '',
   })
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // idle | submitting | backend_missing | success | error
 
+  const selectedService = t.quotePage.serviceOptions[form.serviceIndex] ?? t.quotePage.serviceOptions[0]
+  const selectedBudget = t.quotePage.budgetOptions[form.budgetIndex] ?? t.quotePage.budgetOptions[0]
+  const selectedTimeline = t.quotePage.timelineOptions[form.timelineIndex] ?? t.quotePage.timelineOptions[0]
+
   const validate = () => {
     const next = {}
     if (!form.fullName.trim()) next.fullName = t.quotePage.validation.fullNameRequired
     if (!EMAIL_RE.test(form.email.trim())) next.email = t.quotePage.validation.emailInvalid
-    if (!form.service) next.service = t.quotePage.validation.serviceRequired
+    if (form.serviceIndex < 0 || !selectedService) {
+      next.service = t.quotePage.validation.serviceRequired
+    }
     if (form.description.trim().length < 15) {
       next.description = t.quotePage.validation.descriptionRequired
     }
@@ -58,7 +72,16 @@ export default function GetAQuotePage() {
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          fullName: form.fullName,
+          email: form.email,
+          phone: form.phone,
+          company: form.company,
+          service: selectedService,
+          budget: selectedBudget,
+          timeline: selectedTimeline,
+          description: form.description,
+        }),
       })
       if (!res.ok) throw new Error('Request failed')
       setStatus('success')
@@ -68,22 +91,22 @@ export default function GetAQuotePage() {
   }
 
   const mailtoBody = [
-    `Full Name: ${form.fullName}`,
-    `Email: ${form.email}`,
-    form.phone ? `Phone: ${form.phone}` : null,
-    form.company ? `Company: ${form.company}` : null,
-    `Service: ${form.service}`,
-    `Budget: ${form.budget}`,
-    `Timeline: ${form.timeline}`,
+    `${t.quotePage.fields.fullName}: ${form.fullName}`,
+    `${t.quotePage.fields.email}: ${form.email}`,
+    form.phone ? `${t.quotePage.fields.phone}: ${form.phone}` : null,
+    form.company ? `${t.quotePage.fields.company}: ${form.company}` : null,
+    `${t.quotePage.fields.service}: ${selectedService}`,
+    `${t.quotePage.fields.budget}: ${selectedBudget}`,
+    `${t.quotePage.fields.timeline}: ${selectedTimeline}`,
     '',
-    'Project Description:',
+    `${t.quotePage.fields.description}:`,
     form.description,
   ]
     .filter((line) => line !== null)
     .join('\n')
 
   const mailtoHref = `mailto:${t.footer.email}?subject=${encodeURIComponent(
-    `Quote Request: ${form.service}`
+    `${t.quotePage.mailtoSubjectPrefix}: ${selectedService}`
   )}&body=${encodeURIComponent(mailtoBody)}`
 
   return (
@@ -195,12 +218,12 @@ export default function GetAQuotePage() {
                 </label>
                 <select
                   id="quote-service"
-                  value={form.service}
-                  onChange={(e) => setForm({ ...form, service: e.target.value })}
+                  value={form.serviceIndex}
+                  onChange={(e) => setForm({ ...form, serviceIndex: Number(e.target.value) })}
                   className="w-full px-3.5 py-2.5 rounded-lg bg-light-bg dark:bg-dark-bg border border-gray-300 dark:border-white/15 text-sm text-brand-navy dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-blue"
                 >
-                  {t.quotePage.serviceOptions.map((opt) => (
-                    <option key={opt} value={opt}>
+                  {t.quotePage.serviceOptions.map((opt, idx) => (
+                    <option key={idx} value={idx}>
                       {opt}
                     </option>
                   ))}
@@ -216,12 +239,12 @@ export default function GetAQuotePage() {
                 </label>
                 <select
                   id="quote-budget"
-                  value={form.budget}
-                  onChange={(e) => setForm({ ...form, budget: e.target.value })}
+                  value={form.budgetIndex}
+                  onChange={(e) => setForm({ ...form, budgetIndex: Number(e.target.value) })}
                   className="w-full px-3.5 py-2.5 rounded-lg bg-light-bg dark:bg-dark-bg border border-gray-300 dark:border-white/15 text-sm text-brand-navy dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-blue"
                 >
-                  {t.quotePage.budgetOptions.map((opt) => (
-                    <option key={opt} value={opt}>
+                  {t.quotePage.budgetOptions.map((opt, idx) => (
+                    <option key={idx} value={idx}>
                       {opt}
                     </option>
                   ))}
@@ -237,12 +260,12 @@ export default function GetAQuotePage() {
                 </label>
                 <select
                   id="quote-timeline"
-                  value={form.timeline}
-                  onChange={(e) => setForm({ ...form, timeline: e.target.value })}
+                  value={form.timelineIndex}
+                  onChange={(e) => setForm({ ...form, timelineIndex: Number(e.target.value) })}
                   className="w-full px-3.5 py-2.5 rounded-lg bg-light-bg dark:bg-dark-bg border border-gray-300 dark:border-white/15 text-sm text-brand-navy dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-blue"
                 >
-                  {t.quotePage.timelineOptions.map((opt) => (
-                    <option key={opt} value={opt}>
+                  {t.quotePage.timelineOptions.map((opt, idx) => (
+                    <option key={idx} value={idx}>
                       {opt}
                     </option>
                   ))}
@@ -300,7 +323,7 @@ export default function GetAQuotePage() {
                 className="p-4 rounded-lg bg-green-500/10 border border-green-500/30 text-sm flex items-center gap-2 text-green-700 dark:text-green-300"
               >
                 <CheckCircle2 size={16} />
-                <span>Quote request submitted successfully.</span>
+                <span>{t.quotePage.successMessage}</span>
               </div>
             )}
 

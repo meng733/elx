@@ -34,7 +34,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop nav links */}
-        <nav className="hidden lg:flex items-center gap-6" aria-label="Main navigation">
+        <nav className="hidden lg:flex items-center gap-6" aria-label={t.nav.mainNavAria}>
           {navLinks.map((link) => (
             <NavLink
               key={link.to}
@@ -67,7 +67,7 @@ export default function Navbar() {
           <div
             className="hidden sm:flex items-center bg-light-surface dark:bg-dark-surface border border-gray-200/80 dark:border-white/10 rounded-lg p-0.5 text-xs font-medium"
             role="group"
-            aria-label="Language switcher"
+            aria-label={t.nav.langSwitcherAria}
           >
             <button
               type="button"
@@ -131,7 +131,7 @@ export default function Navbar() {
             className="lg:hidden overflow-hidden bg-light-bg dark:bg-dark-bg border-t border-gray-200/80 dark:border-white/10"
           >
             <div className="px-4 py-4 space-y-3">
-              <nav className="grid grid-cols-1 sm:grid-cols-2 gap-1" aria-label="Mobile navigation">
+              <nav className="grid grid-cols-1 sm:grid-cols-2 gap-1" aria-label={t.nav.mobileNavAria}>
                 {navLinks.map((link) => (
                   <NavLink
                     key={link.to}

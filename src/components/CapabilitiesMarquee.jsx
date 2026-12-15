@@ -16,7 +16,7 @@ export default function CapabilitiesMarquee() {
 
   return (
     <section
-      aria-label="Digital capabilities"
+      aria-label={t.hero.marqueeAria}
       className="relative w-full overflow-hidden bg-light-surface/90 dark:bg-dark-surface/80 border-y border-gray-200/80 dark:border-white/10 py-3.5 transition-colors duration-300"
     >
       {/* Subtle edge fades */}
