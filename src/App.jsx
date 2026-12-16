@@ -14,6 +14,8 @@ import CaseStudyPage from './pages/CaseStudyPage'
 import ProcessPage from './pages/ProcessPage'
 import ContactPage from './pages/ContactPage'
 import GetAQuotePage from './pages/GetAQuotePage'
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
+import TermsOfServicePage from './pages/TermsOfServicePage'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -43,6 +45,8 @@ export default function App() {
                   <Route path="/process" element={<ProcessPage />} />
                   <Route path="/contact" element={<ContactPage />} />
                   <Route path="/get-a-quote" element={<GetAQuotePage />} />
+                  <Route path="/privacy" element={<PrivacyPolicyPage />} />
+                  <Route path="/terms" element={<TermsOfServicePage />} />
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
               </main>

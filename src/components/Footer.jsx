@@ -114,10 +114,10 @@ export default function Footer() {
         <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-gray-400">{t.footer.copyright}</p>
           <div className="flex items-center gap-5 text-xs text-gray-400">
-            <Link to="/contact" className="hover:text-white transition-colors">
+            <Link to="/privacy" className="hover:text-white transition-colors">
               {t.footer.privacy}
             </Link>
-            <Link to="/contact" className="hover:text-white transition-colors">
+            <Link to="/terms" className="hover:text-white transition-colors">
               {t.footer.terms}
             </Link>
           </div>

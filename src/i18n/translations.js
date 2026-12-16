@@ -780,6 +780,119 @@ export const translations = {
       privacy: 'Privacy Policy',
       terms: 'Terms of Service',
     },
+    privacyPage: {
+      metaTitle: 'Privacy Policy',
+      metaDesc:
+        'How the elx website handles form inputs, browser preferences, and external font requests.',
+      eyebrow: 'Legal & Privacy',
+      heading: 'Privacy Policy',
+      subtitle:
+        'This notice explains what information the elx website collects today, how browser preferences are stored, and how inquiries are handled.',
+      lastUpdated: 'Status: Draft pending confirmation of official legal entity details.',
+      sections: [
+        {
+          title: '1. Information Collected Through Website Forms',
+          paragraphs: [
+            'When you use the forms on this website, you may choose to enter the following details:',
+          ],
+          bullets: [
+            'Contact Form: Full Name (required), Email Address (required), Subject (optional), and Message (required).',
+            'Get a Quote Form: Full Name (required), Email Address (required), Phone Number (optional), Company / Organization (optional), Service Required, Estimated Budget (optional), Expected Timeline (optional), and Project Description (required).',
+          ],
+        },
+        {
+          title: '2. Current Form Behavior & Future Backend Processing',
+          paragraphs: [
+            'At present, this website runs as a frontend application without an active backend email submission endpoint configured. When you submit the Contact or Get a Quote form, your input is validated in your browser and you are offered a pre-filled mailto link so you can send the message directly using your own email client.',
+            'If and when a backend submission endpoint is configured in the future, form submissions would be transmitted via HTTPS POST requests to that configured endpoint for the sole purpose of responding to your inquiry. Data retention period: [Retention period and storage location to be confirmed upon backend deployment].',
+          ],
+        },
+        {
+          title: '3. Browser Storage (localStorage)',
+          paragraphs: [
+            'This website stores two functional preferences in your browser’s localStorage so your settings persist between visits:',
+          ],
+          bullets: [
+            'elx-theme: Stores your selected Light or Dark display theme.',
+            'elx-lang: Stores your selected website language (English or Amharic).',
+          ],
+        },
+        {
+          title: '4. Cookies & Analytics',
+          paragraphs: [
+            'This website does not currently implement tracking cookies, advertising trackers, or web analytics scripts.',
+          ],
+        },
+        {
+          title: '5. External Services (Google Fonts)',
+          paragraphs: [
+            'To display the Inter and Noto Sans Ethiopic typefaces, your browser requests font files from Google Fonts (fonts.googleapis.com). When loading those fonts, standard network request metadata (such as your IP address and browser user agent) is transmitted to Google Fonts servers.',
+          ],
+        },
+        {
+          title: '6. Privacy Questions & Contact',
+          paragraphs: [
+            'If you have questions about this Privacy Policy or how your inquiry details are handled, you may reach us through the Contact page or via our configured inquiry address: info@elx.dev ([Official privacy contact email and registered entity details to be confirmed]).',
+          ],
+        },
+      ],
+      contactCta: 'Go to Contact Page',
+    },
+    termsPage: {
+      metaTitle: 'Terms of Service',
+      metaDesc:
+        'Terms governing use of the elx website, intellectual property, portfolio classifications, and project inquiries.',
+      eyebrow: 'Legal & Terms',
+      heading: 'Terms of Service',
+      subtitle:
+        'Please review these terms governing access to and use of the elx website and its informational content.',
+      lastUpdated: 'Status: Draft pending confirmation of official entity and governing law details.',
+      sections: [
+        {
+          title: '1. Acceptable Use of the Website',
+          paragraphs: [
+            'You agree to use this website only for lawful informational and business inquiry purposes. You must not attempt to disrupt website availability, bypass client-side validation, or submit automated spam or misleading inquiries.',
+          ],
+        },
+        {
+          title: '2. Intellectual Property',
+          paragraphs: [
+            'The elx name, geometric logo mark, website copy, visual design, and custom source materials displayed on this website belong to elx ([Registered legal entity name to be confirmed]), except where third-party open-source icons or libraries are used under their respective licenses. You may not copy, republish, or redistribute our brand assets or site content for commercial misrepresentation without prior permission.',
+          ],
+        },
+        {
+          title: '3. Portfolio Classifications (Case Study, Production, Concept / Demo)',
+          paragraphs: [
+            'Projects displayed in our portfolio are labeled transparently according to their nature:',
+          ],
+          bullets: [
+            'Case Study: Represents software engineering work documented for its operational workflow (such as the Garage Management System).',
+            'Production: Represents live software operated by elx (such as the elx Corporate Web Platform).',
+            'Concept / Demo: Represents design or engineering demonstrations created to showcase UI/UX and technical capabilities; they do not represent launched client deployments.',
+          ],
+        },
+        {
+          title: '4. Project Inquiries & Quotation Limitations',
+          paragraphs: [
+            'Submitting a message through the Contact form or requesting a quote through the Get a Quote page does not automatically create a binding service agreement, project commitment, or fixed price guarantee.',
+            'Any timeline, budget range, or service description shown on this website is informational only. A formal project engagement begins only after mutual scope review and a separate written agreement.',
+          ],
+        },
+        {
+          title: '5. Website Availability & Liability Limitations',
+          paragraphs: [
+            'We aim to keep information on this website accurate and accessible, but the website is provided on an "as-is" and "as-available" basis without guarantees of uninterrupted availability or error-free operation. To the extent permitted by applicable law, elx is not liable for indirect or incidental losses arising from temporary unavailability or reliance on general website descriptions.',
+          ],
+        },
+        {
+          title: '6. Governing Law & Contact',
+          paragraphs: [
+            'Governing Law: [Governing law and jurisdiction to be confirmed]. For questions regarding these Terms of Service, please reach out via the Contact page.',
+          ],
+        },
+      ],
+      contactCta: 'Go to Contact Page',
+    },
   },
   am: {
     nav: {
@@ -1522,6 +1635,116 @@ export const translations = {
       copyright: '© 2026 elx. መብቱ በህግ የተጠበቀ ነው።',
       privacy: 'የግላዊነት ፖሊሲ',
       terms: 'የአገልግሎት ውሎች',
+    },
+    privacyPage: {
+      metaTitle: 'የግላዊነት ፖሊሲ',
+      metaDesc: 'የelx ድረ-ገጽ የቅጽ መረጃዎችን፣ የብራውዘር ምርጫዎችን እና የውጭ ፎንት ጥያቄዎችን እንዴት እንደሚያስተናግድ ይወቁ።',
+      eyebrow: 'ህጋዊ እና ግላዊነት',
+      heading: 'የግላዊነት ፖሊሲ',
+      subtitle:
+        'ይህ ማስታወቂያ የelx ድረ-ገጽ በአሁኑ ጊዜ ምን መረጃ እንደሚሰበስብ፣ የብራውዘር ምርጫዎች እንዴት እንደሚቀመጡ እና ጥያቄዎች እንዴት እንደሚስተናገዱ ያብራራል።',
+      lastUpdated: 'ሁኔታ፡ ኦፊሴላዊ የድርጅት መረጃዎች እስኪረጋገጡ ድረስ የተዘጋጀ ረቂቅ።',
+      sections: [
+        {
+          title: '1. በድረ-ገጹ ቅጾች የሚሰበሰቡ መረጃዎች',
+          paragraphs: [
+            'በዚህ ድረ-ገጽ ላይ ያሉትን ቅጾች ሲጠቀሙ የሚከተሉትን መረጃዎች በራስዎ ፈቃድ ማስገባት ይችላሉ፦',
+          ],
+          bullets: [
+            'የመገናኛ ቅጽ (Contact Form)፦ ሙሉ ስም (አስፈላጊ)፣ የኢሜይል አድራሻ (አስፈላጊ)፣ ርዕስ (አማራጭ) እና መልእክት (አስፈላጊ)።',
+            'የዋጋ መጠየቂያ ቅጽ (Get a Quote)፦ ሙሉ ስም (አስፈላጊ)፣ የኢሜይል አድራሻ (አስፈላጊ)፣ ስልክ ቁጥር (አማራጭ)፣ ድርጅት (አማራጭ)፣ የሚፈለገው አገልግሎት፣ የታሰበ በጀት (አማራጭ)፣ የሚጠበቅ ጊዜ (አማራጭ) እና የፕሮጀክት ዝርዝር (አስፈላጊ)።',
+          ],
+        },
+        {
+          title: '2. የቅጾች አሁናዊ አሰራር እና የወደፊት Backend ሂደት',
+          paragraphs: [
+            'በአሁኑ ጊዜ ይህ ድረ-ገጽ ንቁ የሆነ የBackend ኢሜይል መላኪያ ሰርቨር ሳይገናኝለት እንደ Frontend መተግበሪያ ይሰራል። የመገናኛ ወይም የዋጋ መጠየቂያ ቅጹን ሲልኩ፣ የገባው መረጃ በብራውዘርዎ ውስጥ ይረጋገጣል፤ ከዚያም መልእክቱን በራስዎ የኢሜይል መተግበሪያ መላክ እንዲችሉ አስቀድሞ የተሞላ mailto ማገናኛ ይቀርብልዎታል።',
+            'ወደፊት የBackend መላኪያ ሰርቨር ከተገናኘ፣ የቅጽ መረጃዎች ለጥያቄዎ ምላሽ ለመስጠት ሲባል ብቻ በHTTPS POST ጥያቄ ወደዚያ ሰርቨር ሊላኩ ይችላሉ። የመረጃ ማቆያ ጊዜ፦ [Backend ሲገናኝ የሚረጋገጥ የመረጃ ማቆያ ጊዜ እና ማከማቻ]።',
+          ],
+        },
+        {
+          title: '3. የብራውዘር ማከማቻ (localStorage)',
+          paragraphs: [
+            'ይህ ድረ-ገጽ በድረ-ገጹ ላይ የመረጧቸውን ቅንብሮች ለማስታወስ ሁለት የአጠቃቀም ምርጫዎችን በብራውዘርዎ localStorage ውስጥ ያስቀምጣል፦',
+          ],
+          bullets: [
+            'elx-theme፦ የመረጡትን የብርሃን ወይም የጨለማ ገጽታ ያስቀምጣል።',
+            'elx-lang፦ የመረጡትን የድረ-ገጽ ቋንቋ (እንግሊዝኛ ወይም አማርኛ) ያስቀምጣል።',
+          ],
+        },
+        {
+          title: '4. ኩኪዎች (Cookies) እና የትንተና መከታተያዎች',
+          paragraphs: [
+            'ይህ ድረ-ገጽ በአሁኑ ጊዜ የመከታተያ ኩኪዎችን፣ የማስታወቂያ መከታተያዎችን ወይም የድረ-ገጽ ትንተና (Analytics) ስክሪፕቶችን አይጠቀምም።',
+          ],
+        },
+        {
+          title: '5. የውጭ አገልግሎቶች (Google Fonts)',
+          paragraphs: [
+            'Inter እና Noto Sans Ethiopic ፊደላትን ለማሳየት ብራውዘርዎ ከGoogle Fonts (fonts.googleapis.com) የፎንት ፋይሎችን ይጠይቃል። እነዚህን ፎንቶች ሲጭን መደበኛ የኔትወርክ ጥያቄ መረጃዎች (እንደ IP አድራሻ እና የብራውዘር አይነት) ወደ Google Fonts ሰርቨሮች ሊተላለፉ ይችላሉ።',
+          ],
+        },
+        {
+          title: '6. የግላዊነት ጥያቄዎች እና መገናኛ',
+          paragraphs: [
+            'ስለዚህ የግላዊነት ፖሊሲ ወይም ስለ መረጃ አያያዝ ጥያቄ ካለዎት በያግኙን (Contact) ገጽ ወይም በተቀመጠው የኢሜይል አድራሻ (info@elx.dev) ሊያገኙን ይችላሉ ([ኦፊሴላዊ የግላዊነት መገናኛ ኢሜይል እና የተመዘገበ ድርጅት መረጃ የሚረጋገጥ])።',
+          ],
+        },
+      ],
+      contactCta: 'ወደ ያግኙን ገጽ ይሂዱ',
+    },
+    termsPage: {
+      metaTitle: 'የአገልግሎት ውሎች',
+      metaDesc: 'የelx ድረ-ገጽ አጠቃቀም፣ የአእምሮ ንብረት መብቶች፣ የስራ ናሙና መለያዎች እና የፕሮጀክት ጥያቄ ውሎች።',
+      eyebrow: 'ህጋዊ እና ውሎች',
+      heading: 'የአገልግሎት ውሎች',
+      subtitle: 'እባክዎ የelx ድረ-ገጽን እና ይዘቱን አጠቃቀም የሚገዙትን ውሎች በጥንቃቄ ይመልከቱ።',
+      lastUpdated: 'ሁኔታ፡ ኦፊሴላዊ የድርጅት እና የህግ አግባብ መረጃዎች እስኪረጋገጡ ድረስ የተዘጋጀ ረቂቅ።',
+      sections: [
+        {
+          title: '1. ተገቢ የድረ-ገጽ አጠቃቀም',
+          paragraphs: [
+            'ይህንን ድረ-ገጽ ለህጋዊ መረጃ ፍለጋ እና ለንግድ ጥያቄዎች ብቻ ለመጠቀም ተስማምተዋል። የድረ-ገጹን አገልግሎት ለማስተጓጎል፣ የቅጽ ማረጋገጫዎችን ለማለፍ ወይም አውቶሜትድ የአይፈለጌ መልእክት (Spam) ጥያቄዎችን ለመላክ መሞከር የለብዎትም።',
+          ],
+        },
+        {
+          title: '2. የአእምሮ ንብረት መብት',
+          paragraphs: [
+            'የelx ስም፣ አርማ፣ የድረ-ገጹ ጽሁፎች፣ ዲዛይን እና ዋና ይዘቶች የelx ([የተመዘገበው ድርጅት ህጋዊ ስም የሚረጋገጥ]) ንብረት ናቸው፤ ነገር ግን በክፍት ምንጭ ፈቃድ ስር የዋሉ የሶስተኛ ወገን አይኮኖች እና ቤተ-መጻህፍት በየራሳቸው ፈቃድ መሰረት ጥቅም ላይ ውለዋል። ያለቅድሚያ ፈቃድ የምርት ምልክታችንን ወይም የድረ-ገጹን ይዘት ለንግድ ማሳሳቻ መቅዳት ወይም ማሰራጨት አይፈቀድም።',
+          ],
+        },
+        {
+          title: '3. የስራ ናሙናዎች መለያ (Case Study፣ Production፣ Concept / Demo)',
+          paragraphs: [
+            'በስራዎቻችን ገጽ ላይ የቀረቡት ፕሮጀክቶች እንደ ሁኔታቸው በግልጽ ተለይተው ቀርበዋል፦',
+          ],
+          bullets: [
+            'የስራ ናሙና (Case Study)፦ የስራ ሂደቱን እና መዋቅሩን በዝርዝር የሚያሳይ የሶፍትዌር ስራ (እንደ የጋራዥ አስተዳደር ስርዓት)።',
+            'በስራ ላይ (Production)፦ በelx የሚተዳደርና በቀጥታ ስራ ላይ ያለ ሶፍትዌር (እንደ የelx ድርጅት ድረ-ገጽ ፕላትፎርም)።',
+            'ማሳያ (Concept / Demo)፦ የelxን የUI/UX እና የቴክኒክ ብቃት ለማሳየት የተዘጋጁ ናሙናዎች ናቸው፤ ለደንበኞች የተለቀቁ ፕሮጀክቶችን አይወክሉም።',
+          ],
+        },
+        {
+          title: '4. የፕሮጀክት ጥያቄዎች እና የዋጋ ግምት ገደቦች',
+          paragraphs: [
+            'በመገናኛ ቅጹ መልእክት መላክ ወይም በዋጋ መጠየቂያ ገጹ ጥያቄ ማቅረብ በራሱ አስገዳጅ የአገልግሎት ውል፣ የፕሮጀክት ግዴታ ወይም የቋሚ ዋጋ ዋስትና አይፈጥርም።',
+            'በድረ-ገጹ ላይ የሚታዩ የጊዜ ሰሌዳዎች፣ የበጀት አማራጮች እና የአገልግሎት መግለጫዎች ለመረጃ ብቻ ናቸው። መደበኛ የፕሮጀክት ስራ የሚጀመረው የጋራ የስራ ስፋት ግምገማ እና የተለየ የጽሁፍ ስምምነት ከተፈጸመ በኋላ ብቻ ነው።',
+          ],
+        },
+        {
+          title: '5. የድረ-ገጽ ተደራሽነት እና የተጠያቂነት ገደብ',
+          paragraphs: [
+            'በድረ-ገጹ ላይ ያለው መረጃ ትክክለኛ እና ተደራሽ እንዲሆን ጥረት ብናደርግም፣ ድረ-ገጹ ያለማቋረጥ ወይም ያለምንም ስህተት እንደሚሰራ ዋስትና ሳይሰጥ በአሁናዊ ሁኔታው ("as-is" እና "as-available") ቀርቧል። አግባብነት ያለው ህግ በሚፈቅደው መጠን elx በጊዜያዊ የአገልግሎት መቋረጥ ወይም በአጠቃላይ መግለጫዎች ላይ በመመስረት ለሚደርስ ቀጥተኛ ያልሆነ ጉዳት ተጠያቂ አይሆንም።',
+          ],
+        },
+        {
+          title: '6. ተፈጻሚ ህግ እና መገናኛ',
+          paragraphs: [
+            'ተፈጻሚ ህግ፦ [ተፈጻሚ ህግ እና የዳኝነት ስልጣን የሚረጋገጥ]። ስለ እነዚህ የአገልግሎት ውሎች ጥያቄ ካለዎት እባክዎ በያግኙን (Contact) ገጽ በኩል ይጠይቁ።',
+          ],
+        },
+      ],
+      contactCta: 'ወደ ያግኙን ገጽ ይሂዱ',
     },
   },
 }
